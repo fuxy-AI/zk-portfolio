@@ -91,3 +91,18 @@ The older Vercel production URL (https://zk-portfolio-beta.vercel.app) was visua
 - Rollback checkpoint: `c8672977455eb3abb7f759a94f13a04583b3efe8` (V125 verified deployment).
 - Moved exact existing Selected Works project data (8 projects, 65 cards, same order, descriptions, labels, original image URLs) from dynamic DOM generation to pure `gallery-content.js`, now authoritative source for gallery additions. Pages build composes them into the published HTML before first paint, with intrinsic feature ratio set from image metadata. The published page no longer loads gallery-content.js, and selected-work.js only binds interactivity; original local preview fallback remains functional. New gallery IDs can use the shared portfolio-project layout class. This targets 4K CLS caused by late gallery DOM construction and reduces startup DOM work. Hero/poster/originals and performance modes unchanged.
 - Added gallery render tests and CLS source diagnostics to browser audit. Local static verification: eight galleries, 65 cards, seven hero cards; no runtime gallery generator loaded; syntax/tests passed. Repeat live CI lab audit pending; do not claim a CLS improvement until remeasured.
+
+### V126 — verified release / optimization milestone complete
+- Current canonical site: https://fuxy-ai.github.io/zk-portfolio/ (cache-busting review https://fuxy-ai.github.io/zk-portfolio/?v=126 ; forced light https://fuxy-ai.github.io/zk-portfolio/?v=126&perf=light ). GitHub Pages from development, not Vercel. Published content commit `4109a58194cf9500b0a545f1124badcb640b17cb`; successful deployment https://github.com/fuxy-AI/zk-portfolio/actions/runs/52558338686 . Keep this as verified rollback baseline for future edits.
+- All nine Chromium functional profiles passed. Every profile registered CLS 0 (previous 4K CLS 0.176). Lab results (LCP ms / CLS / local transfer KiB):
+  - phone-320: 412 / 0 / 903
+  - phone-390: 136 / 0 / 1397
+  - tablet: 160 / 0 / 1005
+  - desktop-1366: 216 / 0 / 1497
+  - desktop-1920: 208 / 0 / 1497
+  - desktop-2560: 264 / 0 / 2715
+  - desktop-4k: 568 / 0 / 3211
+  - mobile-throttled: 1656 / 0 / 1397
+  - weak-desktop: 1652 / 0 / 1323
+- Physical-device-independent lab test conditions as described in V125 (external requests blocked, cold local HTTP, 4x CPU/4 Mbit/s/80 ms on throttled profiles). Weak desktop selected balanced. One observed run; not a Lighthouse score, field metric or physical Core 2 benchmark. Live desktop Chrome visually verified main multi-project collage (all seven cards) and eight Selected Works sections with original content preserved. The defined release optimization and test scope is complete; physical legacy devices and changing real network conditions remain outside the guarantee.
+- Future additions automatically pass image delivery, caching and Chromium checks; report at https://fuxy-ai.github.io/zk-portfolio/performance-report.json and Actions job summary. Functional failures prevent replacing the successful publication. Existing notification preferences left unchanged. Gallery changes belong in gallery-content.js; preserve main source assets and do not confuse old Vercel URLs with canonical Pages. Read this file before resuming after a break; update after substantial changes.

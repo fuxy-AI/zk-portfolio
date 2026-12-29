@@ -50,7 +50,7 @@ for branch, root in (("development", site), ("main", main)):
                         continue
                     variants.append([width, "_optimized/" + target.name])
                 if variants:
-                    manifest[key] = {"v": variants}
+                    manifest[key] = {"v": variants, "w": w, "h": h}
                     report["optimized_images"] += 1
                     candidate = next((v for v in variants if v[0] >= 640), variants[-1])
                     report["comparison_original_bytes"] += original_bytes

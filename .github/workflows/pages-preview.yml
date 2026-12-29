@@ -39,6 +39,13 @@ jobs:
           python-version: '3.12'
       - name: Install image optimizer
         run: python -m pip install Pillow==11.3.0
+      - name: Restore reusable WebP derivatives
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/portfolio-site/_optimized
+          key: portfolio-webp-${{ hashFiles('.github/scripts/optimize_images.py') }}-${{ hashFiles('assets/**', '_source-main/assets/**') }}
+          restore-keys: |
+            portfolio-webp-${{ hashFiles('.github/scripts/optimize_images.py') }}-
       - name: Prepare and optimize site
         shell: bash
         run: |
@@ -53,6 +60,8 @@ jobs:
           node --check "$site/image-variants.js"
           node --check "$site/adaptive-performance.js"
           node .github/scripts/test_adaptive_performance.cjs
+          node --check "$site/showreel-loader.js"
+          node .github/scripts/test_delivery.cjs
           rm -rf "$site/.github"
       - name: Setup Pages
         uses: actions/configure-pages@v5

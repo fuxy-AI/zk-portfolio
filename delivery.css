@@ -1,0 +1,32 @@
+/* V124 – lazy delivery without changing the existing composition. */
+#showreel .showreel-frame .showreel-launch {
+  position:absolute; inset:0; display:grid; place-items:center;
+  overflow:hidden; background:radial-gradient(ellipse at center,#25211e,#050708 75%);
+  color:#fff; cursor:pointer; isolation:isolate;
+}
+#showreel .showreel-launch img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  filter:brightness(.72); z-index:-1;
+}
+#showreel .showreel-play {
+  display:grid; place-items:center; width:clamp(3.4rem,6vw,5rem); aspect-ratio:1;
+  background:rgba(5,7,8,.88); border:1px solid #e77d50; border-radius:50%;
+  box-shadow:0 0 24px #0008;
+}
+#showreel .showreel-play::after {
+  content:""; width:0;height:0; margin-left:.25rem;
+  border-top:.7rem solid transparent;border-bottom:.7rem solid transparent;
+  border-left:1.1rem solid #f4f2ef;
+}
+#showreel .showreel-play-label {
+  position:absolute; bottom:1rem; left:1rem; font-size:.75rem; letter-spacing:.12em;
+  font-weight:700; color:#f4f2ef; text-shadow:0 1px 5px #000;
+}
+#showreel .showreel-launch:is(:hover,:focus-visible) .showreel-play {background:#d9663e;}
+@supports(content-visibility:auto) {
+  /* Each gallery item already has an explicit, responsive aspect ratio.
+     Skip offscreen image rendering individually, not entire sections (anchors
+     and layout dimensions remain available). */
+  main .section .workgrid .workitem {content-visibility:auto;}
+  main .section .workgrid .workitem:is(:hover,:focus-within) {content-visibility:visible;}
+}

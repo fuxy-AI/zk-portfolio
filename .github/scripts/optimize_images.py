@@ -59,7 +59,8 @@ for branch, root in (("development", site), ("main", main)):
                     report["skipped"].append({"path": key, "reason": "original already smaller"})
         except (OSError, ValueError) as exc:
             # LFS pointers, corrupt sources or unsupported files must be visible.
-            raise RuntimeError(f"Unable to optimize {key}: {exc}") from exc
+            report["skipped"].append({"path": key, "reason": f"Decode failed: {exc}"})
+            print(f"::warning::Image skipped: {key}: {exc}")
 used = {v[1] for item in manifest.values() for v in item["v"]}
 for path in out.glob("*.webp"):
     if "_optimized/" + path.name not in used:

@@ -3,6 +3,7 @@ name: Deploy development preview to GitHub Pages
 on:
   push:
     branches: [development]
+    paths-ignore: ['PROJECT_STATUS.md']
   workflow_dispatch:
 
 permissions:

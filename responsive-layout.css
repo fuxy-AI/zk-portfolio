@@ -1,0 +1,101 @@
+/* Responsive compatibility layer. Loaded last; the established >2000 CSS-px layout is untouched. */
+@media (max-width: 2000px) {
+  :root { --header: 76px; }
+  html { font-size: 100% !important; scroll-padding-top: var(--header); }
+  body { zoom: 1 !important; }
+  .header { padding: 0 clamp(16px,3vw,60px); grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); gap: 12px; }
+  .header .brand { transform: none !important; font-size: clamp(20px,1.8vw,30px) !important; min-width: 0; white-space: nowrap; }
+  .header .brand .kz::after { font-size: clamp(20px,1.8vw,30px) !important; }
+  .header .nav { gap: clamp(4px,1vw,18px); }
+  .header .nav a { padding: 10px clamp(8px,1vw,18px); white-space: nowrap; }
+  .header .lang { gap: 4px; }
+  .hero { grid-template-columns: minmax(0,.92fr) minmax(0,1.08fr) !important; gap: clamp(22px,3vw,60px) !important; min-height: 100svh; padding: calc(var(--header) + 35px) clamp(24px,5vw,100px) 48px !important; }
+  .hero .copy { width: 100%; min-width: 0; max-width: 650px; transform: none !important; padding: 0 !important; }
+  .hero .eyebrow { transform: none !important; margin: 0 0 28px !important; font-size: clamp(10px,.8vw,13px); line-height: 1.5; letter-spacing: .16em; }
+  .hero .name { max-width: 100%; font-size: clamp(70px,8vw,150px) !important; line-height: .78 !important; transform: none !important; margin: 0 !important; top: auto !important; }
+  .hero .name :is(.top,.bottom) { display: block !important; margin-left: 0 !important; animation: none !important; transform: none !important; scale: none !important; }
+  .hero .name .bottom { margin-top: 16px !important; }
+  .hero .role { font-size: clamp(42px,4.6vw,82px) !important; }
+  .hero .desc { font-size: 15px; }
+  .hero .stage { margin: 0 !important; width: 100% !important; min-width: 0; max-width: 930px; height: auto !important; min-height: 0 !important; aspect-ratio: 1.25; transform: none !important; }
+  #work.hero .stage .card { margin: 0 !important; }
+  .hero .pmeta { display: none !important; }
+  .section, .section-anchor { scroll-margin-top: 12px !important; }
+  #about.section, #contact.section { min-height: 0 !important; padding: clamp(45px,6vw,100px) clamp(24px,5vw,100px) !important; }
+  .aboutcols { min-width: 0; gap: clamp(24px,5vw,70px); }
+  .sw-lightbox img, .v55-lightbox img { max-width: 90vw; max-height: 82dvh; }
+}
+@media (max-width: 1500px) {
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section {
+    grid-template-columns: minmax(0,1fr) !important; margin: 0 4vw !important; padding: 40px 1vw !important; gap: 24px !important;
+  }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .project-copy :is(.lead,.project-sub) { max-width: 680px; font-size: 15px; line-height: 1.6; }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section h2 { font-size: clamp(29px,4vw,54px) !important; overflow-wrap: anywhere; }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid {
+    display: grid !important; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) !important; align-items: start !important; gap: clamp(12px,2vw,24px) !important; height: auto !important; min-height: 0 !important;
+  }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid>.workitem.project-feature {
+    width: 100% !important; height: auto !important; min-height: 0 !important; max-height: none !important; aspect-ratio: auto !important; animation: none !important; transform: none !important; align-self: start !important;
+  }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid>.workitem.project-feature>img {
+    width: 100% !important; height: auto !important; max-height: 560px !important; object-fit: contain !important;
+  }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .project-thumbs.block-gallery {
+    display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)) !important; grid-template-rows: none !important; grid-auto-rows: auto !important; gap: 10px !important; width: 100% !important; height: auto !important; max-height: none !important; min-height: 0 !important; align-items: stretch !important;
+  }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .project-thumbs.block-gallery:is([data-count="4"],[data-count="7"],[data-count="16"]) {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important; grid-template-rows: none !important;
+  }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .project-thumbs.block-gallery>.workitem:nth-child(n) {
+    position: relative !important; inset: auto !important; translate: none !important; width: 100% !important; height: auto !important; aspect-ratio: 4/3 !important; max-width: 100% !important; max-height: none !important; grid-column: auto !important; grid-row: auto !important; overflow: hidden !important; transform: none !important; animation: none !important; z-index: 1 !important;
+  }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .project-thumbs.block-gallery>.workitem:nth-child(n)>img {
+    width: 100% !important; height: 100% !important; object-fit: contain !important; max-width: 100% !important; max-height: none !important;
+  }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .project-thumbs.block-gallery>.workitem:nth-child(n):is(:hover,:focus-visible) { transform: none !important; }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .project-thumbs.block-gallery:is([data-count="7"],[data-count="16"])>.workitem:nth-child(n) { grid-column: auto !important; grid-row: auto !important; }
+}
+@media (max-width: 1100px) {
+  .hero { grid-template-columns: minmax(0,1fr) !important; min-height: 0 !important; padding-bottom: 48px !important; }
+  .hero .copy { max-width: 760px; }
+  .hero .name { font-size: clamp(68px,12vw,132px) !important; }
+  .hero .stage { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; aspect-ratio: auto !important; height: auto !important; margin: 12px 0 0 !important; max-width: 100%; }
+  #work.hero .stage .card { display: block !important; position: relative !important; inset: auto !important; width: 100% !important; height: auto !important; aspect-ratio: 4/3 !important; min-width: 0; margin: 0 !important; animation: none !important; transform: none !important; translate: none !important; scale: none !important; z-index: 1 !important; overflow: hidden !important; }
+  #work.hero .stage .card img { width: 100% !important; height: 100% !important; object-fit: contain !important; transform: none !important; }
+  .hero .stage .combo-decor, .hero .stage .scrollmark { display: none !important; }
+  #work.hero .stage .card.c4.sazabi-hero { grid-column: span 2; aspect-ratio: 8/3 !important; order: -1; }
+  #work.hero .stage .card.c4.sazabi-hero img { object-fit: contain !important; }
+}
+@media (max-width: 850px) {
+  :root { --header: 112px; }
+  .header { grid-template-columns: minmax(0,1fr) auto !important; grid-template-rows: 56px 44px; column-gap: 8px; row-gap: 0; padding: 4px clamp(10px,3vw,22px) 8px; height: var(--header); }
+  .header .brand { grid-area: 1/1; }
+  .header .lang { grid-area: 1/2; }
+  .header .nav { grid-area: 2/1/3/3; position: relative !important; inset: auto !important; transform: none !important; justify-self: stretch; justify-content: space-between; width: 100%; padding: 1px 0; border: 0; background: transparent; gap: 2px; }
+  .header .nav a { flex: 1; text-align: center; padding: 10px 3px; font-size: clamp(10px,2.7vw,13px); }
+  .header .nav .sliding-marker { display:none !important; }
+  .header .nav a.active { border: 1px solid var(--accent); }
+  .header .brand .portfolio { display: none; }
+  .header .lang button { min-height: 38px; padding: 6px 8px; }
+  .hero { padding: calc(var(--header) + 28px) clamp(16px,4vw,32px) 36px !important; gap: 24px !important; }
+  .hero .name { font-size: clamp(54px,13vw,100px) !important; }
+  .hero .role { font-size: clamp(38px,9vw,66px) !important; }
+  .hero .name-role-rule, .hero .rule { margin: 18px 0 !important; }
+  .hero .cta { gap: 20px; max-width: 100%; }
+  .hero .stage { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  #work.hero .stage .card.c4.sazabi-hero { aspect-ratio: 16/9 !important; }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid { grid-template-columns: minmax(0,1fr) !important; }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .project-thumbs.block-gallery,
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .project-thumbs.block-gallery:is([data-count="4"],[data-count="7"],[data-count="16"]) { grid-template-columns: repeat(2,minmax(0,1fr)) !important; }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid>.workitem.project-feature>img { max-height: 420px !important; }
+  .aboutcols { grid-template-columns: minmax(0,1fr); }
+  #showreel.showreel-section { grid-template-columns: minmax(0,1fr) !important; margin: 0 4vw; padding: 40px 1vw !important; }
+  #contact { overflow-wrap: anywhere; }
+  .sw-lightbox img, .v55-lightbox img { max-width: 96vw; max-height: 76dvh; }
+  :is(.sw-prev,.sw-next,.v55-prev,.v55-next) { width: 44px; height: 52px; }
+}
+@media (max-width: 380px) {
+  .header .brand { font-size: 21px !important; }
+  .header .lang button { padding: 6px; }
+  .hero .name { font-size: clamp(48px,14vw,64px) !important; }
+}

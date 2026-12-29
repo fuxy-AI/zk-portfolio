@@ -176,7 +176,7 @@
   let index=0,scale=1,x=0,y=0,drag=false,sx=0,sy=0,bx=0,by=0;
   const apply=()=>img.style.transform=`translate(${x}px,${y}px) scale(${scale})`;
   const resetView=()=>{scale=1;x=0;y=0;apply()};
-  const show=i=>{index=(i+cards.length)%cards.length;img.src=cards[index].currentSrc||cards[index].src;img.alt=cards[index].alt||'Portfolio render';resetView();box.classList.add('open');document.documentElement.style.overflow='hidden'};
+  const show=i=>{index=(i+cards.length)%cards.length;img.src=cards[index].dataset.originalSrc||cards[index].currentSrc||cards[index].src;img.alt=cards[index].alt||'Portfolio render';resetView();box.classList.add('open');document.documentElement.style.overflow='hidden'};
   const hide=()=>{box.classList.remove('open');document.documentElement.style.overflow='';resetView()};
   cards.forEach((el,i)=>el.closest('.card').addEventListener('click',e=>{e.preventDefault();show(i)}));
   close.addEventListener('click',hide);

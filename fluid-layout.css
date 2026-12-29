@@ -134,37 +134,37 @@ img, video, iframe { max-inline-size: 100%; }
 main > .section { scroll-margin-top: 1rem !important; min-height: 0 !important; padding-block: var(--section-space) !important; }
 main > .section h2 { font-size: clamp(1.85rem,3vw,4rem) !important; line-height: 1.1; overflow-wrap: anywhere; }
 main > .section .eyebrow { transform: none !important; }
-:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section {
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section {
   display: flex !important; flex-wrap: wrap; align-items: center; gap: var(--space);
   height: auto !important; min-height: 0 !important; margin-block: 0 !important; overflow: visible !important; position: relative;
 }
-:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section::after { display:none!important; }
-:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .project-copy {
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section::after { display:none!important; }
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .project-copy {
   flex: .8 1 18rem; min-width: 0; max-width: 35rem; padding: 0;
 }
 .project-copy .eyebrow { display: none !important; }
 .project-copy .selected-index { font-size: .7rem; margin-bottom: .85rem !important; letter-spacing: .13em; }
 .project-copy :is(.lead,.project-sub) { margin: 0 !important; font-size: clamp(.92rem,1vw,1.05rem); line-height: 1.65; color: #aeb4b8; }
 .project-copy .sw-hint { font-size: .63rem; line-height: 1.65; margin-top: .9rem; }
-:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid {
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .workgrid {
   container: project / inline-size;
   display: grid !important; grid-template-columns: minmax(0,1fr); align-items: start; gap: var(--space) !important;
   flex: 2.5 1 38rem; min-width: 0; width: auto !important; height: auto !important; min-height: 0 !important;
   padding: 0 !important; margin: 0 !important;
 }
 @container project (min-width: 38rem) {
-  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid > .project-feature { grid-area: 1/1; }
-  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid > .project-thumbs { grid-area: 1/2; }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .workgrid > .project-feature { grid-area: 1/1; }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .workgrid > .project-thumbs { grid-area: 1/2; }
 }
-:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid {
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .workgrid {
   grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)) !important;
 }
-:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .project-thumbs.block-gallery {
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .workgrid .project-thumbs.block-gallery {
   display: grid !important; width: 100% !important; min-width: 0; height: auto !important; max-height: none !important;
   grid-template-columns: repeat(auto-fit, minmax(min(100%,7.5rem),1fr)) !important;
   grid-auto-rows: auto !important; grid-template-rows: none !important; gap: clamp(.35rem,.65vw,.75rem) !important;
 }
-:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem:nth-child(n) {
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .workgrid .workitem:nth-child(n) {
   position: relative !important; inset: auto !important; translate: none !important; transform: none !important; animation: none !important;
   margin: 0 !important; display: block !important; width: 100% !important; height: auto !important;
   min-width: 0 !important; min-height: 0 !important; max-width: 100% !important; max-height: none !important;
@@ -173,24 +173,24 @@ main > .section .eyebrow { transform: none !important; }
   box-shadow: 0 8px 18px #0005 !important; cursor: zoom-in; z-index: 1 !important;
   transition: filter .35s ease, border-color .35s ease, box-shadow .35s ease !important;
 }
-:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem:nth-child(n)>img {
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .workgrid .workitem:nth-child(n)>img {
   width: 100% !important; height: 100% !important; max-height: none !important; object-fit: contain !important;
   display: block !important; padding: 0 !important; border: none !important; box-shadow: none !important;
   transform: none !important; transition: filter .4s ease, scale .4s ease; filter: brightness(.92);
 }
-:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid>.workitem.project-feature {
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .workgrid>.workitem.project-feature {
   aspect-ratio: var(--feature-ratio, 4/3) !important; align-self: start; max-height: 42rem !important;
 }
-:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid>.workitem.project-feature>img { height: 100% !important; }
-:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem .cap {
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .workgrid>.workitem.project-feature>img { height: 100% !important; }
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .workgrid .workitem .cap {
   position: absolute !important; inset: auto .35rem .35rem .35rem !important; font-size: clamp(.55rem,.62vw,.72rem) !important; line-height: 1.25;
   pointer-events: none; color: #f0f0f0; text-shadow: 0 1px 5px #000; overflow-wrap: anywhere;
 }
-:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem:is(:hover,:focus-visible) {
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .workgrid .workitem:is(:hover,:focus-visible) {
   border-color: #e77d50 !important; box-shadow: 0 0 15px #d9663e56 !important;
 }
 @media (hover:hover) and (pointer:fine) {
-  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem:hover img { scale: 1.045; filter: brightness(1); }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex,.portfolio-project).section .workgrid .workitem:hover img { scale: 1.045; filter: brightness(1); }
 }
 #showreel.showreel-section { display: flex !important; flex-wrap: wrap; gap: var(--space) !important; align-items: center; }
 #showreel .showreel-video { flex: 1.25 1 26rem; min-width: 0; max-width: 56rem; margin-inline: auto; }

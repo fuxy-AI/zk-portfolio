@@ -1,0 +1,10 @@
+const assert=require('node:assert/strict'),render=require('../../gallery-content.js');
+const html=render(markup=>markup);
+assert.equal((html.match(/class="project-copy"/g)||[]).length,8);
+assert.equal((html.match(/class="workitem(?: project-feature)?"/g)||[]).length,65);
+assert.equal((html.match(/class="workitem project-feature"/g)||[]).length,8);
+assert(html.indexOf('id="sazabi"')<html.indexOf('id="croki"'));
+assert(html.includes('KshatriyaG.jpg')&&html.includes('microRodent_N3.png')&&html.includes('Rolex4%20Sign.jpg'));
+const withDims=render(markup=>markup.replace(/<img /g,'<img width="1600" height="900" '));
+assert.equal((withDims.match(/--feature-ratio:/g)||[]).length,8);
+console.log('Pre-rendered gallery tests passed: eight projects, 65 cards, order and intrinsic feature ratios.');

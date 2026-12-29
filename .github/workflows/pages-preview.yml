@@ -57,6 +57,8 @@ jobs:
           python .github/scripts/optimize_images.py "$site" "$PWD/_source-main"
           node .github/scripts/build_site.cjs "$site"
           node --check "$site/selected-work.js"
+          node --check "$site/gallery-content.js"
+          node .github/scripts/test_gallery_content.cjs
           node --check "$site/image-variants.js"
           node --check "$site/adaptive-performance.js"
           node .github/scripts/test_adaptive_performance.cjs

@@ -16,7 +16,15 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
  // Static hero/header images are rewritten before the browser sees them.
  html=html.replace(/(<div class="stage"[^>]*>[\s\S]*?)(<\/section>)/,(_,content,end)=>context.portfolioImageMarkup(content,'hero')+end);
  html=html.replace(/<header\b[\s\S]*?<\/header>/,header=>context.portfolioImageMarkup(header,'logo'));
- html=html.replace(/<div class="workgrid">[\s\S]*?<\/section>/,section=>context.portfolioImageMarkup(section,'gallery'));
+ // Compose every gallery before the first paint, not after DOMContentLoaded.
+ const renderGalleries=require(path.resolve(dir,'gallery-content.js'));
+ const galleryStart=html.indexOf('<section id="selected"'),galleryEnd=html.indexOf('<section id="about"',galleryStart);
+ if(galleryStart<0||galleryEnd<0)throw Error('Gallery boundaries not found');
+ const galleries=renderGalleries(context.portfolioImageMarkup);
+ if((galleries.match(/class="project-copy"/g)||[]).length<8)throw Error('Incomplete pre-rendered galleries');
+ html=html.slice(0,galleryStart)+galleries+html.slice(galleryEnd);
+ // Local-preview fallback is unnecessary in the fully composed published site.
+ html=html.replace(/<script src="gallery-content\.js\?v=\d+"><\/script>/,'');
  const version=process.env.GITHUB_RUN_ID||'local';
  html=html.replace('</head>','<script src="image-variants.js?v='+version+'"></script></head>');
  html=html.replace(/((?:selected-work|project-card-stack)\.js)\?v=\d+/g,'$1?v='+version);

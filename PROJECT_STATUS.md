@@ -26,3 +26,9 @@ The older Vercel production URL (https://zk-portfolio-beta.vercel.app) was visua
 2. Check the actual branch/commit and Pages source before modifying anything.
 3. Preserve existing assets and create a recoverable checkpoint before risky edits.
 4. Verify the rendered changes, report the exact review URL, and update this file after each completed work phase with date, branch, content commit, changes, deployment/verification status and remaining tasks.
+
+## 2026-12-29 – Responsive layout (V120)
+- Content commit: `608bdba60682c9a4ae6058b9f52b3a82989f4a1d`. Previous recoverable baseline: `fcabf8684e04032b3f320b57b3dd5478e476bf98`.
+- Preview: https://fuxy-ai.github.io/zk-portfolio/?v=120 (GitHub Pages workflow completed successfully: https://github.com/fuxy-AI/zk-portfolio/actions/runs/52543027950).
+- Added `responsive-layout.css`, loaded last; removed fixed body zoom and constrained hero geometry at CSS viewport widths up to 2000px; tablet/phone hero uses all seven cards; smaller galleries use non-overlapping grids; narrow navigation uses two rows. Updated `selected-work.js` to avoid inline hero transforms at those widths and support resizing. The established layout above 2000 CSS px is preserved by design.
+- GitHub files and deployment verified. Direct visual QA at 4K, 1440p, 1080p, tablet and phone sizes is still pending; V119 remains the last user-confirmed visual checkpoint, not an immutable rollback URL. Legacy apply-vXX workflows continue to report failures; the Pages deployment itself succeeded.

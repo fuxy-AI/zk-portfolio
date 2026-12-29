@@ -51,6 +51,8 @@ jobs:
           node .github/scripts/build_site.cjs "$site"
           node --check "$site/selected-work.js"
           node --check "$site/image-variants.js"
+          node --check "$site/adaptive-performance.js"
+          node .github/scripts/test_adaptive_performance.cjs
           rm -rf "$site/.github"
       - name: Setup Pages
         uses: actions/configure-pages@v5

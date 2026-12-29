@@ -1,0 +1,42 @@
+/* V123 – effects-only quality tiers. Never change layout, image sources or lightbox resolution. */
+html[data-hero-offscreen="true"] #work.hero .stage .card,
+html[data-hero-offscreen="true"] #work.hero .ring,
+html[data-page-hidden="true"] #work.hero .stage .card,
+html[data-page-hidden="true"] #work.hero .ring { animation-play-state: paused !important; }
+
+html:is([data-performance="balanced"],[data-performance="light"]) .header,
+html:is([data-performance="balanced"],[data-performance="light"]) .header .nav {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+}
+html:is([data-performance="balanced"],[data-performance="light"]) .header { background: rgba(5,7,8,.96) !important; }
+html:is([data-performance="balanced"],[data-performance="light"]) :is(.v55-lightbox,.sw-lightbox) {
+  backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(5,6,7,.96) !important;
+}
+html:is([data-performance="balanced"],[data-performance="light"]) #work.hero .stage .card {
+  animation: none !important; transform: rotate(var(--float-rotation,0deg)) !important;
+  will-change: auto !important; transform-style: flat !important;
+  transition: none !important;
+}
+html:is([data-performance="balanced"],[data-performance="light"]) #work.hero .stage {
+  perspective: none !important; transform-style: flat !important;
+}
+html:is([data-performance="balanced"],[data-performance="light"]) #work.hero .ring { animation: none !important; }
+html:is([data-performance="balanced"],[data-performance="light"]) #work.hero .stage .card img { box-shadow: 0 6px 12px #0006; }
+html:is([data-performance="balanced"],[data-performance="light"]) .ambient-physics {
+  filter: none !important; mix-blend-mode: normal !important; opacity:.78 !important;
+}
+html[data-performance="light"] .ambient-physics { display:none !important; }
+html[data-performance="light"] #work.hero .stage:before,
+html[data-performance="light"] #work.hero .stage:after,
+html[data-performance="light"] #work.hero .cg { filter: none !important; }
+html[data-performance="light"] #work.hero .stage .card img,
+html[data-performance="light"] :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem:nth-child(n) { box-shadow: none !important; }
+html[data-performance="light"] #work.hero .stage .card img,
+html[data-performance="light"] :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem:nth-child(n)>img,
+html[data-performance="light"] :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem:nth-child(n),
+html[data-performance="light"] .sliding-marker { transition: none !important; will-change:auto !important; }
+html[data-performance="light"] { scroll-behavior:auto !important; }
+@media(prefers-reduced-motion:reduce){
+  html #work.hero .stage .card,html #work.hero .ring {animation:none !important}
+  html .ambient-physics{display:none!important}
+}

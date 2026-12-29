@@ -10,7 +10,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
    fetch:async()=>({text:async()=>fs.readFileSync(path.join(dir,'base.html'),'utf8')}),
    document:{open(){},write(value){html=value},close(){}}
  });
- if(!html.includes('showreel')||!html.includes('selected-work.js')||!html.includes('fluid-layout.css'))throw new Error('Incomplete composed portfolio');
+ if(!html.includes('showreel')||!html.includes('selected-work.js')||!html.includes('fluid-layout.css')||!html.includes('adaptive-performance.js')||!html.includes('adaptive-performance.css'))throw new Error('Incomplete composed portfolio');
  const context=vm.createContext({URL});
  vm.runInContext(fs.readFileSync(path.join(dir,'image-variants.js'),'utf8'),context);
  // Static hero/header images are rewritten before the browser sees them.

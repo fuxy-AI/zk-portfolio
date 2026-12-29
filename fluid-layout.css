@@ -1,0 +1,224 @@
+/* V121 – Shared fluid layout system. Loaded after the original visual styling.
+   All viewport sizes use the same base rules. Content and container queries only
+   change composition when its columns no longer fit. */
+:root {
+  --content-max: 150rem;
+  --gutter: clamp(1rem, 3.5vw, 5rem);
+  --space: clamp(.85rem, 1.5vw, 2rem);
+  --section-space: clamp(2.5rem, 5vw, 6rem);
+  --header: 5rem;
+  --card-bg: #080b0c;
+}
+html { font-size: 100% !important; scroll-padding-top: calc(var(--header) + 1rem); overflow-x: clip; }
+body { margin: 0; zoom: 1 !important; overflow-x: clip; }
+main { width: 100%; min-width: 0; }
+img, video, iframe { max-inline-size: 100%; }
+:focus-visible { outline: 2px solid #e77d50; outline-offset: 3px; }
+
+.header {
+  position: sticky !important; top: 0; height: auto !important; min-height: var(--header);
+  display: grid !important; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr) !important;
+  gap: .75rem; align-items: center;
+  padding: .6rem max(var(--gutter), calc((100% - var(--content-max))/2 + var(--gutter))) !important;
+}
+.header .brand {
+  min-width: 0; white-space: nowrap; transform: none !important;
+  font-size: clamp(1.25rem, 1.7vw, 2rem) !important;
+}
+.header .brand .kz::after { content: "ZK"; font-size: clamp(1.25rem, 1.7vw, 2rem) !important; }
+.header .brand .kz { font-size: 0 !important; }
+.header .header-fox-img { width: clamp(1.75rem,2.4vw,2.7rem) !important; height: clamp(1.75rem,2.4vw,2.7rem) !important; flex-basis: clamp(1.75rem,2.4vw,2.7rem) !important; }
+.header .nav { position: relative !important; inset: auto !important; transform: none !important; display: flex; justify-content: center; gap: clamp(.15rem, .6vw, 1rem); justify-self: center; min-width: 0; }
+.header .nav a, .header .lang button { min-height: 2.75rem; display: flex; align-items: center; justify-content: center; white-space: nowrap; font-size: .79rem; padding: .55rem clamp(.35rem,.8vw,.9rem); }
+.header .lang { gap: .25rem; justify-self: end; }
+.header .nav .sliding-marker { display:none !important; }
+.header .nav a.active { border: 1px solid var(--accent); background: rgba(217,82,43,.18); }
+.header .nav::before { display:none!important; }
+
+.hero, main > .section {
+  box-sizing: border-box;
+  width: 100%; max-width: var(--content-max);
+  margin-inline: auto !important;
+  padding-inline: var(--gutter) !important;
+  min-width: 0;
+}
+#work.hero {
+  container: hero / inline-size;
+  display: flex !important; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: clamp(1.5rem, 3vw, 4rem) !important;
+  padding-block: clamp(2rem, 5vw, 5.5rem) !important;
+  min-height: 0 !important;
+}
+#work.hero .copy {
+  flex: 1 1 24rem; max-width: 54rem; width: auto !important; min-width: 0;
+  transform: none !important; padding: 0 !important;
+}
+#work.hero .eyebrow {
+  transform: none !important; margin: 0 0 clamp(1rem, 1.8vw, 2rem) !important;
+  font-size: clamp(.7rem, .8vw, .95rem); line-height: 1.6; letter-spacing: .18em;
+  overflow-wrap: normal;
+}
+#work.hero .name {
+  position: relative; top: auto !important; margin: 0 !important;
+  font-size: clamp(3.1rem, 7.7cqi, 11rem) !important; line-height: .8 !important;
+  letter-spacing: -.025em !important; transform: none !important; max-width: 100%;
+}
+#work.hero .name :is(.top,.bottom) {
+  display: block !important; scale: none !important; transform: none !important;
+  animation: none !important; margin-left: 0 !important; white-space: nowrap;
+}
+#work.hero .name .bottom { margin-top: clamp(.7rem,1.3vw,1.5rem) !important; font-size: .86em; }
+#work.hero .role { font-size: clamp(2.4rem,4.2cqi,5.6rem) !important; gap: .55rem; }
+#work.hero .role .artist { transform: none; }
+#work.hero .desc { font-size: clamp(.95rem, .95vw, 1.12rem); max-width: 37rem; line-height: 1.65; }
+#work.hero .name-role-rule, #work.hero .rule { margin-block: clamp(1rem,1.5vw,1.7rem); max-width: 100%; }
+#work.hero .cta { margin-top: 1.15rem; gap: clamp(.75rem,2vw,2.5rem); max-width: 100%; }
+#work.hero .ticker-wrap { display: none !important; }
+#work.hero .stage {
+  container: collage / inline-size;
+  flex: 1.25 1 32rem; min-width: 0; width: auto !important; max-width: 74rem;
+  position: relative; isolation: isolate; display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: clamp(.5rem, 1vw, 1rem);
+  height: auto !important; min-height: 0 !important; aspect-ratio: auto;
+  margin: 0 !important; transform: none !important;
+}
+#work.hero .stage .combo-decor, #work.hero .stage .pmeta, #work.hero .stage .scrollmark { display: none !important; }
+#work.hero .stage .card {
+  display: grid !important; position: relative !important; inset: auto !important;
+  width: 100% !important; height: auto !important; min-width: 0; min-height: 0;
+  aspect-ratio: 4/3 !important; margin: 0 !important; scale: none !important; translate: none !important;
+  animation: none !important; transform: none !important; z-index: 1 !important;
+  border: 1px solid rgba(255,255,255,.16) !important;
+  background: var(--card-bg) !important; overflow: hidden !important;
+}
+#work.hero .stage .card img { display: block; width: 100% !important; height: 100% !important; object-fit: contain !important; transform: none !important; }
+#work.hero .stage .card.c4 { order: -1; }
+#work.hero .stage .card:hover { z-index: 8 !important; }
+@container hero (min-width: 25rem) {
+  #work.hero .stage { grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); }
+  #work.hero .stage .card.c4 { grid-column: span 2; aspect-ratio: 8/3 !important; }
+}
+/* The cinematic overlapping composition is intentionally retained when the actual
+   hero container can accommodate the copy and the seven-card stage side by side. */
+@container hero (min-width: 61rem) {
+  #work.hero .copy { align-self: center; }
+  #work.hero .stage {
+    grid-template-columns: repeat(12,minmax(0,1fr));
+    grid-template-rows: repeat(12,minmax(0,1fr));
+    gap: 0; aspect-ratio: 1.25;
+    perspective: 1300px; transform-style: preserve-3d;
+  }
+  #work.hero .stage .combo-decor { display: block !important; inset: 3% !important; pointer-events: none; }
+  #work.hero .stage .card {
+    width: 100% !important; height: 100% !important; aspect-ratio: auto !important;
+    order: 0; background: transparent !important; border: 0 !important;
+    box-shadow: none !important; overflow: visible !important; grid-column: auto; grid-row: auto;
+    animation: fluid-float 9s ease-in-out infinite alternate !important;
+    transform-origin: center;
+  }
+  #work.hero .stage .card img { border: 1px solid rgba(255,255,255,.18); background: #080c0d; box-shadow: 0 18px 40px #0007; }
+  #work.hero .stage .card.c1 { grid-area: 1/1/6/7; z-index: 7 !important; --float-rotation: -3deg; }
+  #work.hero .stage .card.c2 { grid-area: 1/8/5/13; z-index: 4 !important; --float-rotation: 3deg; animation-delay: -2s !important; }
+  #work.hero .stage .card.c3 { grid-area: 4/1/9/5; z-index: 4 !important; --float-rotation: -3deg; animation-delay: -4s !important; }
+  #work.hero .stage .card.c4 { grid-area: 3/5/11/11; z-index: 10 !important; --float-rotation: 1deg; animation-delay: -3s !important; }
+  #work.hero .stage .card.c5 { grid-area: 5/10/9/13; z-index: 5 !important; --float-rotation: 3deg; animation-delay: -5s !important; }
+  #work.hero .stage .card.c6 { grid-area: 8/2/12/6; z-index: 11 !important; --float-rotation: 3deg; animation-delay: -6s !important; }
+  #work.hero .stage .card.c7 { grid-area: 9/8/13/13; z-index: 12 !important; --float-rotation: -3deg; animation-delay: -1s !important; }
+  #work.hero .stage .card:hover { z-index: 50 !important; }
+}
+@keyframes fluid-float {
+  from { transform: translateY(-3px) rotate(var(--float-rotation,0deg)); }
+  to { transform: translateY(3px) rotate(calc(var(--float-rotation,0deg) + .5deg)); }
+}
+main > .section { scroll-margin-top: 1rem !important; min-height: 0 !important; padding-block: var(--section-space) !important; }
+main > .section h2 { font-size: clamp(1.85rem,3vw,4rem) !important; line-height: 1.1; overflow-wrap: anywhere; }
+main > .section .eyebrow { transform: none !important; }
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section {
+  display: flex !important; flex-wrap: wrap; align-items: center; gap: var(--space);
+  height: auto !important; min-height: 0 !important; margin-block: 0 !important; overflow: visible !important; position: relative;
+}
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section::after { display:none!important; }
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .project-copy {
+  flex: .8 1 18rem; min-width: 0; max-width: 35rem; padding: 0;
+}
+.project-copy .eyebrow { display: none !important; }
+.project-copy .selected-index { font-size: .7rem; margin-bottom: .85rem !important; letter-spacing: .13em; }
+.project-copy :is(.lead,.project-sub) { margin: 0 !important; font-size: clamp(.92rem,1vw,1.05rem); line-height: 1.65; color: #aeb4b8; }
+.project-copy .sw-hint { font-size: .63rem; line-height: 1.65; margin-top: .9rem; }
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid {
+  container: project / inline-size;
+  display: grid !important; grid-template-columns: minmax(0,1fr); align-items: start; gap: var(--space) !important;
+  flex: 2.5 1 38rem; min-width: 0; width: auto !important; height: auto !important; min-height: 0 !important;
+  padding: 0 !important; margin: 0 !important;
+}
+@container project (min-width: 38rem) {
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid > .project-feature { grid-area: 1/1; }
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid > .project-thumbs { grid-area: 1/2; }
+}
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr)) !important;
+}
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .project-thumbs.block-gallery {
+  display: grid !important; width: 100% !important; min-width: 0; height: auto !important; max-height: none !important;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%,7.5rem),1fr)) !important;
+  grid-auto-rows: auto !important; grid-template-rows: none !important; gap: clamp(.35rem,.65vw,.75rem) !important;
+}
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem:nth-child(n) {
+  position: relative !important; inset: auto !important; translate: none !important; transform: none !important; animation: none !important;
+  margin: 0 !important; display: block !important; width: 100% !important; height: auto !important;
+  min-width: 0 !important; min-height: 0 !important; max-width: 100% !important; max-height: none !important;
+  aspect-ratio: 4/3 !important; overflow: hidden !important;
+  border: 1px solid rgba(255,255,255,.16) !important; border-radius: 2px; background: var(--card-bg) !important;
+  box-shadow: 0 8px 18px #0005 !important; cursor: zoom-in; z-index: 1 !important;
+  transition: filter .35s ease, border-color .35s ease, box-shadow .35s ease !important;
+}
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem:nth-child(n)>img {
+  width: 100% !important; height: 100% !important; max-height: none !important; object-fit: contain !important;
+  display: block !important; padding: 0 !important; border: none !important; box-shadow: none !important;
+  transform: none !important; transition: filter .4s ease, scale .4s ease; filter: brightness(.92);
+}
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid>.workitem.project-feature {
+  aspect-ratio: var(--feature-ratio, 4/3) !important; align-self: start; max-height: 42rem !important;
+}
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid>.workitem.project-feature>img { height: 100% !important; }
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem .cap {
+  position: absolute !important; inset: auto .35rem .35rem .35rem !important; font-size: clamp(.55rem,.62vw,.72rem) !important; line-height: 1.25;
+  pointer-events: none; color: #f0f0f0; text-shadow: 0 1px 5px #000; overflow-wrap: anywhere;
+}
+:is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem:is(:hover,:focus-visible) {
+  border-color: #e77d50 !important; box-shadow: 0 0 15px #d9663e56 !important;
+}
+@media (hover:hover) and (pointer:fine) {
+  :is(#selected,#district9,#croki,#gipsy-danger,#space-marine,#sazabi,#micro-rodent,#rolex).section .workgrid .workitem:hover img { scale: 1.045; filter: brightness(1); }
+}
+#showreel.showreel-section { display: flex !important; flex-wrap: wrap; gap: var(--space) !important; align-items: center; }
+#showreel .showreel-video { flex: 1.25 1 26rem; min-width: 0; max-width: 56rem; margin-inline: auto; }
+#showreel .showreel-copy { flex: 1 1 19rem; min-width: 0; max-width: 38rem; transform: none !important; text-align:center; margin-inline:auto; }
+#showreel .showreel-frame { width: 100%; aspect-ratio: 16 / 9; }
+#showreel .showreel-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.aboutcols { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap: var(--space); }
+#contact { overflow-wrap: anywhere; }
+.sw-lightbox img, .v55-lightbox img { max-width: 94vw; max-height: 80dvh; }
+:is(.sw-prev,.sw-next,.v55-prev,.v55-next) { min-width: 44px; min-height: 48px; }
+@media (max-width: 58rem) {
+  :root { --header: 7rem; }
+  .header { grid-template-columns: minmax(0,1fr) auto !important; grid-template-rows: auto auto; gap: .25rem .5rem; }
+  .header .brand { grid-area: 1/1; }
+  .header .brand .portfolio { display:none; }
+  .header .lang { grid-area: 1/2; }
+  .header .nav { grid-area: 2/1/3/3; justify-self: stretch; justify-content: space-between; width: 100%; padding: 0; border: 0; background: transparent; gap: .125rem; }
+  .header .nav a { flex: 1; padding-inline: .2rem; font-size: clamp(.65rem,2.8vw,.8rem); }
+}
+@media (max-width: 34rem) {
+  #work.hero .stage { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #work.hero .stage .card.c4 { grid-column: span 2; aspect-ratio: 16/9 !important; }
+  #work.hero .name { font-size: clamp(3rem, 13cqi, 5rem) !important; }
+  #work.hero .role { font-size: clamp(2.4rem, 10cqi, 3.8rem) !important; }
+  .header .brand .header-fox-img { margin-right: .4rem !important; }
+  .header .lang button { padding-inline: .35rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #work.hero .stage .card { animation: none !important; transform: none !important; }
+  html { scroll-behavior: auto !important; }
+}
